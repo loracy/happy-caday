@@ -1,0 +1,321 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <title>Happy Viday</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="favicon.png" sizes="40x40" />
+
+    <style>
+        /* 一些基本重置與版面設定 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #e9eeee;
+        }
+
+        /* 整體容器寬度不鎖死，適合手機，也能支援桌機 */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px 16px 16px 16px;
+        }
+
+        /* 頂部圖片區：滿版寬度，不一定要文字 */
+       /* .hero {
+            width: 100%;
+            height: 45vh;
+            background-image: url('cover.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }*/
+
+        /* 頂部圖片輪播區 */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 45vh;
+            overflow: hidden;
+            background-color: #e9eeee; /* 圖片未載入前的底色 */
+        }
+
+        /* 包住所有 slide 的容器 */
+        .slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* 每一張 slide */
+        .slide {
+            position: absolute;
+            inset: 0; /* top:0; right:0; bottom:0; left:0 的縮寫 */
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+            /* 預設顯示的 slide */
+            .slide.active {
+                opacity: 1;
+            }
+
+            /* slide 裡的圖片設定 */
+            .slide img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain; /* 保持比例完整顯示，類似你原本 background-size: contain */
+            }
+
+        /* 左右按鈕 */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background-color: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 24px;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+            .slider-btn.prev {
+                left: 10px;
+            }
+
+            .slider-btn.next {
+                right: 10px;
+            }
+
+            .slider-btn:hover {
+                background-color: rgba(0, 0, 0, 0.6);
+            }
+
+        /* 手機可稍微縮小按鈕 */
+        @media (max-width: 480px) {
+            .slider-btn {
+                font-size: 20px;
+                padding: 6px 10px;
+            }
+        }
+
+        /* 文字內容區 */
+        .content {
+            margin-top: 24px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+            .content h1 {
+                font-size: 24px;
+                margin-bottom: 12px;
+                color: #222;
+            }
+
+            .content p {
+                font-size: 15px;
+                color: #555;
+            }
+
+        /* --- 以下是新增的按鈕樣式 --- */
+        .button-container {
+            text-align: center; /* 讓按鈕在容器內置中 */
+            margin-top: 24px; /* 與上方文字的間距 */
+            margin-bottom: 10px; /* 與下方邊界的間距 */
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+            display: inline-block;
+            background-color: #246d6d; /* 指定的背景顏色 */
+            color: #ffffff; /* 白色文字以確保對比度 */
+            padding: 12px 24px; /* 按鈕內距，讓按鈕看起來大一點 */
+            margin: 5px; /* 按鈕之間的外距 */
+            border-radius: 5px; /* 圓角 */
+            text-decoration: none; /* 移除超連結底線 */
+            font-weight: bold; /* 字體加粗 */
+            transition: opacity 0.3s; /* 增加一個簡單的滑鼠懸停效果 */
+        }
+
+            .action-button:hover {
+                opacity: 0.85; /* 滑鼠懸停時稍微變淡 */
+            }
+        /* --- 新增樣式結束 --- */
+
+
+        /* 讓手機閱讀舒服一點的行距與字級 */
+        @media (max-width: 480px) {
+            .content {
+                padding: 16px;
+            }
+
+                .content h1 {
+                    font-size: 22px;
+                }
+
+                .content p {
+                    font-size: 14px;
+                }
+        }
+    </style>
+</head>
+<body>
+    <!-- 頂部：圖片輪播區 -->
+    <div class="hero">
+        <div class="slider">
+            <div class="slide active">
+                <img src="image_(1).jpg" alt="照片 1">
+            </div>
+            <div class="slide">
+                <img src="image_(2).jpg" alt="照片 2">
+            </div>
+            <div class="slide">
+                <img src="image_(3).jpg" alt="照片 3">
+            </div>
+            <div class="slide">
+                <img src="image_(4).jpg" alt="照片 3">
+            </div>
+            <div class="slide">
+                <img src="image_(5).jpg" alt="照片 3">
+            </div>
+            <div class="slide">
+                <img src="image_(6).jpg" alt="照片 3">
+            </div>
+            <div class="slide">
+                <img src="image_(7).jpg" alt="照片 1">
+            </div>
+            <div class="slide">
+                <img src="image_(8).jpg" alt="照片 2">
+            </div>
+            <div class="slide">
+                <img src="image_(9).jpg" alt="照片 3">
+            </div>
+            <div class="slide">
+                <img src="image_(10).jpg" alt="照片 3">
+            </div>
+            <div class="slide">
+                <img src="image_(11).jpg" alt="照片 3">
+            </div>
+            <div class="slide">
+                <img src="image_(12).jpg" alt="照片 3">
+            </div>
+            <div class="slide">
+                <img src="image_(13).jpg" alt="照片 3">
+            </div>
+        </div>
+
+        <!-- 左右切換按鈕 -->
+        <button class="slider-btn prev">&#10094;</button>
+        <button class="slider-btn next">&#10095;</button>
+    </div>
+
+    <!-- 主要文字內容區 -->
+    <div class="container">
+        <section class="content">
+            <h1>Dear Cady 壽芯大人 </h1>
+            <p>
+                親愛的高可可，接下來的一年，是我們最後一次 2 字頭的歲數啦。想起來不可思議，我們當初總覺得青春好長，現在卻要迎來我們的 29 歲了。
+                <br /><br />
+                這一年謝謝你依舊給我很多愛，讓我被慢慢的被你的灌溉滋潤成一朵更美的花朵。
+                <br /><br />
+                謝謝你陪我去看醫生，並且關心我的身體和過敏，比我還在意我的不適。
+                <br /><br />
+                謝謝你你幫我送圍巾(s)，讓我在寒冬中有時髦又保暖的配件(s)。
+                <br /><br />
+                謝謝你不辭辛勞的幫我播報社群和新聞的大小事，協助我不會看起來向落伍的歐巴桑。
+                <br /><br />
+                謝謝你參與我的生活圈，了解我的朋友和家人，並在關鍵時刻給我重要的建言。
+                <br /><br />
+                謝謝你啟蒙了我對於性別的許多觀點，讓我在你身旁，總是可以演化成我更喜歡的自己。
+                <br /><br />
+                謝謝你總是記得我所有的喜好，電影導演、樂團音樂，我說過的話彷彿在你心中有一棟圖書館。
+                <br /><br />
+                謝謝你總是在各式各樣的場合展現高超的社交能力，並為大家帶來快樂有趣的氣氛，讓每一份聚會都因你而畫龍點睛。
+                <br /><br />
+                隨著從我們 22 歲到現在，我更喜歡我們之間的平衡了。<br />
+                我們深刻的共感對方的痛苦，真誠的為對方的好消息而開心，真心的崇拜和敬佩對方某些特質，有節奏的見面並維持絕佳距離。<br />
+                但當然仍如多年前保持一貫的幽默感、願意道歉的誠意以及和好的決心。
+                <br /><br />
+                有你這位超級好朋友，是我不斷探索自己和世界的底氣，是我此生最驕傲的選擇和努力。
+                <br /><br />
+                希望未來還可以繼續聽你瘋狂講別人壞話，繼續看你在充滿困難和收穫的人生裡寫出你獨特的文字，繼續和你訊愛+耍線下+餐敘。
+                <br /><br />
+                我也會繼續努力把自己變得更好，讓我更有能力好好愛你，然後一起看更多電影，一起去更多地方，一起為彼此創造更多高光時刻。
+                <br /><br />
+                祝福高可可：<br />
+                論文能如期完成，讓手腕得以放暑假、大休息。<br />
+                和保的感情一帆風順，敝人靜待佳音。<br />
+                新的相機讓你為生命留下更多經典的畫面紀錄。<br />
+                未來的工作能同時燃燒你的熱情，誕生出你感到驕傲的創作，亦能有很棒的回饋。<br />
+
+                <br /><br />
+                生日快樂我最親愛的高可芯寶貝，希望你能如我們期望的越來越愛自己年歲的累積。<br />
+                Happy Birthday Cady !❤️🧡💛
+                <br /><br /><br /><br />
+                愛你的 Lora Lin<br />
+                2026.04.06
+            </p>
+
+            <!-- --- 以下是新增的按鈕區塊 --- -->
+            <div class="button-container">
+                <a href="memory.html" class="action-button" style="flex-basis: 100%;">看今天合照</a>
+                <!--<a href="tel:0983816167" class="action-button" style="flex-basis: 100%;">Love My 29's</a>-->
+            </div>
+            <!-- --- 新增區塊結束 --- -->
+        </section>
+    </div>
+    <script>
+    (function () {
+        const slides = document.querySelectorAll('.hero .slide');
+        const prevBtn = document.querySelector('.hero .prev');
+        const nextBtn = document.querySelector('.hero .next');
+
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            // 確保 index 在 0 ~ slides.length - 1 之間循環
+            if (index < 0) {
+                index = slides.length - 1;
+            } else if (index >= slides.length) {
+                index = 0;
+            }
+            // 移除所有 active，再給目標 slide active
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            currentIndex = index;
+        }
+
+        prevBtn.addEventListener('click', function () {
+            showSlide(currentIndex - 1);
+        });
+
+        nextBtn.addEventListener('click', function () {
+            showSlide(currentIndex + 1);
+        });
+
+        // 若未來想要自動輪播，可以取消註解下面這段
+        // setInterval(() => {
+        //     showSlide(currentIndex + 1);
+        // }, 5000); // 每 5 秒切換一次
+
+        // 初始顯示第一張（若 HTML 中已經給第一張 active，可以省略）
+        showSlide(0);
+    })();
+    </script>
+</body>
+</html>
